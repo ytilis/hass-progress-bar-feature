@@ -32,13 +32,19 @@ A HACS integration which adds a feature to display a simple progress bar with cu
 
 ### Time object
 
+Choose one complete pair. Use `initial` and `remaining` for a countdown,
+or `start` and `end` for a time interval. `duration` is not a supported
+property and cannot replace either member of a pair.
+
+Each value names an attribute of the current entity or the entity ID of a
+sensor whose state supplies the time.
+
 | Name | Type | Default | Description |
 |------|:----:|:-------:|-------------|
-| initial | string |  | Attribute or entity id of a sensor that outputs an initial time, MUST be used in conjunction with `remaining` or `duration`
-| remaining | string |  | Attribute or entity id of a sensor that outputs a remaining time, MUST be used in conjunction with `initial` or `duration`
-| start | string |  | Attribute or entity id of a sensor that outputs a start time, MUST be used in conjunction with `end` or `duration`
-| end | string |  | Attribute or entity id of a sensor that outputs an end time, MUST be used in conjunction with `start` or `duration`
-<!-- | duration | string |  | Attribute or entity id of a sensor that outputs a duration, MUST be used in conjunction with one of the other time values -->
+| initial | string | | Total countdown time (`HH:MM:SS`). Requires `remaining`. |
+| remaining | string | | Time left (`HH:MM:SS`). Requires `initial`. |
+| start | string | | Start date and time (e.g. an ISO 8601 timestamp). Requires `end`. |
+| end | string | | End date and time. Requires `start`. |
 
 ### CSS Color Variables
 You can pass a CSS color variable to the color option so long as you prefix it with `--`
